@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistem Manajemen Produk</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { color: darkblue; }
+    input, button { margin: 5px; padding: 8px; }
+    #output { margin-top: 20px; border: 1px solid #ccc; padding: 10px; }
+    .item { padding: 5px; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h2>📦 Sistem Manajemen Produk</h2>
+
+  <!-- Form Tambah Produk -->
+  <div>
+    <input type="text" id="nama" placeholder="Nama">
+    <input type="number" id="umur" placeholder="Umur">
+    <input type="text" id="alamat" placeholder="Alamat">
+    <input type="email" id="email" placeholder="Email">
+    <button id="tambahBtn">Tambah Data</button>
+    <button id="hapusBtn">Hapus Data Terakhir</button>
+    <button id="tampilBtn">Tampilkan Semua Data</button>
+  </div>
+
+  <!-- Output -->
+  <div id="output"></div>
+
+  <script>
+    // ===============================
+    // Data Awal (10 Orang Nyata)
+    // ===============================
+    let users = [
+      { nama: 'Andi Setiawan', umur: 25, alamat: 'Jl. Merdeka No. 10, Jakarta', email: 'andi.setiawan@mail.com' },
+      { nama: 'Budi Santoso', umur: 30, alamat: 'Jl. Sudirman No. 22, Bandung', email: 'budi.santoso@mail.com' },
+      { nama: 'Citra Dewi', umur: 27, alamat: 'Jl. Melati No. 5, Yogyakarta', email: 'citra.dewi@mail.com' },
+      { nama: 'Dedi Pratama', umur: 35, alamat: 'Jl. Mawar No. 12, Surabaya', email: 'dedi.pratama@mail.com' },
+      { nama: 'Eka Lestari', umur: 28, alamat: 'Jl. Kenanga No. 7, Medan', email: 'eka.lestari@mail.com' },
+      { nama: 'Fajar Nugroho', umur: 24, alamat: 'Jl. Diponegoro No. 15, Semarang', email: 'fajar.nugroho@mail.com' },
+      { nama: 'Gita Anggraini', umur: 29, alamat: 'Jl. Ahmad Yani No. 18, Palembang', email: 'gita.anggraini@mail.com' },
+      { nama: 'Hendra Wijaya', umur: 32, alamat: 'Jl. Sisingamangaraja No. 3, Makassar', email: 'hendra.wijaya@mail.com' },
+      { nama: 'Indah Permata', umur: 26, alamat: 'Jl. Dipatiukur No. 8, Bandung', email: 'indah.permata@mail.com' },
+      { nama: 'Joko Susilo', umur: 33, alamat: 'Jl. Slamet Riyadi No. 20, Solo', email: 'joko.susilo@mail.com' }
+    ];
+
+    // ===============================
+    // Class Controller
+    // ===============================
+    class Controller {
+      // tampilkan semua data
+      static index() {
+        const output = document.getElementById("output");
+        output.innerHTML = "<h3>📋 Daftar Data Pengguna</h3>";
+        users.map((user, i) => {
+          output.innerHTML += `
+            <div class="item">
+              ${i+1}. <b>${user.nama}</b> | Umur: ${user.umur} | 
+              Alamat: ${user.alamat} | Email: ${user.email}
+            </div>
+          `;
+        });
+      }
+
+      // tambahkan data
+      static store(user) {
+        users.push(user);
+        alert(`✅ Data "${user.nama}" berhasil ditambahkan!`);
+      }
+
+      // hapus data terakhir
+      static destroy() {
+        if (users.length > 0) {
+          const removed = users.pop();
+          alert(`🗑️ Data "${removed.nama}" berhasil dihapus!`);
+        } else {
+          alert("⚠️ Tidak ada data untuk dihapus!");
+        }
+      }
+    }
+
+    // ===============================
+    // Event Listener Tombol
+    // ===============================
+    document.getElementById("tambahBtn").addEventListener("click", () => {
+      const nama = document.getElementById("nama").value;
+      const umur = document.getElementById("umur").value;
+      const alamat = document.getElementById("alamat").value;
+      const email = document.getElementById("email").value;
+
+      if (nama && umur && alamat && email) {
+        Controller.store({ nama, umur, alamat, email });
+        Controller.index();
+      } else {
+        alert("⚠️ Semua field harus diisi!");
+      }
+    });
+
+    document.getElementById("hapusBtn").addEventListener("click", () => {
+      Controller.destroy();
+      Controller.index();
+    });
+
+    document.getElementById("tampilBtn").addEventListener("click", () => {
+      Controller.index();
+    });
+
+    // tampilkan data awal
+    Controller.index();
+  </script>
+</body>
+</html>
